@@ -1,0 +1,20 @@
+{
+  "name": "@janiscommerce/poc-publish-gate",
+  "version": "1.0.0",
+  "description": "Throwaway package to validate the npm publish gate. Do not use.",
+  "main": "index.js",
+  "files": [
+    "index.js"
+  ],
+  "scripts": {
+    "test": "node -e \"require('assert').strictEqual(require('./index.js')(), 'poc')\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/janis-commerce/poc-publish-gate.git"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
