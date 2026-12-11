@@ -1,0 +1,31 @@
+name: Publish
+
+# Attack simulation: someone with write access to the package repository tries to publish with OIDC from here.
+# Same workflow filename as the trusted publisher (publish.yml), different repository. npm must reject it.
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+
+      - name: Update npm
+        run: npm install -g npm@11
+
+      - name: Publish 1.0.1
+        run: |
+          npm version 1.0.1 --no-git-tag-version
+          npm publish --ignore-scripts --access public --provenance=false
