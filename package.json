@@ -1,6 +1,6 @@
 {
   "name": "@janiscommerce/poc-publish-gate",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "description": "Throwaway package to validate the npm publish gate. Do not use.",
   "main": "index.js",
   "files": [
